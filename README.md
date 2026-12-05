@@ -26,7 +26,7 @@ One Swift file (AppKit + a Carbon hotkey), no Xcode project, no dependencies. Yo
 ./scripts/build.sh
 ```
 
-Requires macOS 14+ on Apple Silicon. The app is ad-hoc signed, so it's meant to be built on the Mac where you'll use it.
+The app ends up in `build/Portapapeles.app`. Requires macOS 14+ on Apple Silicon. The app is ad-hoc signed, so it's meant to be built on the Mac where you'll use it.
 
 ## Limits
 

@@ -1,15 +1,21 @@
 #!/bin/zsh
-# Compila Portapapeles.app en output/ sin necesidad de Xcode (solo Command Line Tools).
+# Compila Portapapeles.app sin necesidad de Xcode (solo Command Line Tools).
+# En un repo clonado la app queda en build/. En la carpeta de proyecto original, en ../output/.
 set -euo pipefail
 
-ROOT="${0:A:h:h:h}"
-APP="$ROOT/output/Portapapeles.app"
+REPO="${0:A:h:h}"
+if [[ "${REPO:t}" == "working" && -d "$REPO/../output" ]]; then
+  OUT="${REPO:h}/output"
+else
+  OUT="$REPO/build"
+fi
+APP="$OUT/Portapapeles.app"
 
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS"
 
 swiftc -O -swift-version 5 -target arm64-apple-macosx14.0 \
-  "$ROOT/working/src/main.swift" \
+  "$REPO/src/main.swift" \
   -o "$APP/Contents/MacOS/Portapapeles"
 
 cat > "$APP/Contents/Info.plist" <<'PLIST'
