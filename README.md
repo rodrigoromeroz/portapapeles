@@ -4,7 +4,7 @@ A tiny clipboard history for the macOS menu bar. "Portapapeles" is Spanish for c
 
 I built it because the Spotlight clipboard history only keeps a few hours and has no direct shortcut. I wanted the last 50 things I copied, one key away.
 
-## How it works
+## Features
 
 - Copy with Cmd + C as usual. The app saves it.
 - **Ctrl + P** opens a floating window (Spotlight style). Press it again to close.
@@ -18,9 +18,14 @@ I built it because the Spotlight clipboard history only keeps a few hours and ha
 - It ignores what password managers copy (`org.nspasteboard.ConcealedType` and similar).
 - It needs no Accessibility permission. That's why it doesn't paste for you.
 
-## Build
+## Technology Stack
 
-One Swift file (AppKit + a Carbon hotkey), no Xcode project, no dependencies. You only need the Command Line Tools.
+- **Language**: Swift, one file.
+- **UI**: AppKit.
+- **Shortcut**: a Carbon global hotkey.
+- **Build**: `swiftc` from the Command Line Tools. No Xcode project, no dependencies.
+
+## Build
 
 ```bash
 ./scripts/build.sh
